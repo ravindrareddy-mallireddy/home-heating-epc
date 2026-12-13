@@ -1,0 +1,6 @@
+data/raw/
+data/private/
+.venv/
+__pycache__/
+.DS_Store
+*.pbix.bak

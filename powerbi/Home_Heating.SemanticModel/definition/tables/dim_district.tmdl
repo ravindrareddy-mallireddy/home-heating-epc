@@ -1,0 +1,36 @@
+table dim_district
+
+	column district
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: district
+
+	column latitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column local_authorities
+		dataType: string
+		summarizeBy: none
+		sourceColumn: local_authorities
+
+	partition dim_district = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "dim_district.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"district", type text}, {"latitude", type number}, {"longitude", type number}, {"local_authorities", type text}}, "en-US")
+			in
+				Typed

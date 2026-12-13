@@ -1,0 +1,5 @@
+period,fuel_class,unit_rate_p_per_kwh,standing_charge_p_per_day,source,retrieved
+Oct-Dec 2026,Electricity,26.32,54.83,"Ofgem price cap page, Direct Debit, GB average",2026-12-13
+Oct-Dec 2026,Mains gas,7.97,29.68,"Ofgem price cap page, Direct Debit, GB average",2026-12-13
+Jan-Mar 2027,Electricity,32.69,54.77,"Ofgem price cap page, Direct Debit, GB average",2026-12-13
+Jan-Mar 2027,Mains gas,10.96,29.65,"Ofgem price cap page, Direct Debit, GB average",2026-12-13

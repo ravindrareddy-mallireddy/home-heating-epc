@@ -1,0 +1,11 @@
+relationship fact_to_dim_district
+	fromColumn: fact_property.district
+	toColumn: dim_district.district
+
+relationship fact_to_dim_band
+	fromColumn: fact_property.energy_band
+	toColumn: dim_band.energy_band
+
+relationship fact_to_dim_fuel
+	fromColumn: fact_property.fuel_class
+	toColumn: dim_fuel.fuel_class

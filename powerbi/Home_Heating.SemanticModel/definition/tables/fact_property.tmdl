@@ -1,0 +1,94 @@
+table fact_property
+
+	column property_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: property_id
+
+	column district
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: district
+
+	column energy_band
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: energy_band
+
+	column potential_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: potential_band
+
+	column property_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: property_type
+
+	column built_form
+		dataType: string
+		summarizeBy: none
+		sourceColumn: built_form
+
+	column construction_age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: construction_age_band
+
+	column tenure
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tenure
+
+	column heating_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: heating_type
+
+	column fuel_class
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: fuel_class
+
+	column floor_area_m2
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: floor_area_m2
+
+	column annual_kwh
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: annual_kwh
+
+	column epc_heating_cost_gbp
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: epc_heating_cost_gbp
+
+	column co2_tonnes
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: co2_tonnes
+
+	column lodgement_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: lodgement_year
+
+	partition fact_property = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "fact_property.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"property_id", Int64.Type}, {"district", type text}, {"energy_band", type text}, {"potential_band", type text}, {"property_type", type text}, {"built_form", type text}, {"construction_age_band", type text}, {"tenure", type text}, {"heating_type", type text}, {"fuel_class", type text}, {"floor_area_m2", type number}, {"annual_kwh", Int64.Type}, {"epc_heating_cost_gbp", type number}, {"co2_tonnes", type number}, {"lodgement_year", Int64.Type}}, "en-US")
+			in
+				Typed

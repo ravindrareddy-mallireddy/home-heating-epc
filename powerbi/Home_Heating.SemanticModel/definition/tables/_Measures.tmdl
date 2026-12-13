@@ -1,0 +1,98 @@
+table _Measures
+	isHidden
+
+	/// Properties with an EPC, latest certificate per property. Only homes that have a certificate are counted.
+	measure 'Homes' = COUNTROWS(fact_property)
+		formatString: #,0
+		displayFolder: Homes
+
+	/// Current band D, E, F or G.
+	measure 'Homes Below C' = CALCULATE([Homes], dim_band[below_c] = 1)
+		formatString: #,0
+		displayFolder: Homes
+
+	measure 'Share Below C' = DIVIDE([Homes Below C], [Homes])
+		formatString: 0.0%
+		displayFolder: Homes
+
+	/// Blank for areas with fewer than 200 homes so small areas do not top the ranking.
+	measure 'Share Below C (min 200 homes)' = IF([Homes] >= 200, [Share Below C])
+		formatString: 0.0%
+		displayFolder: Ranking
+
+	/// 1 = highest share of homes below band C.
+	measure 'District Rank by Share Below C' = RANKX(ALL(dim_district[district]), [Share Below C (min 200 homes)], , DESC, DENSE)
+		formatString: 0
+		displayFolder: Ranking
+
+	/// Homes below C whose EPC potential rating after recommended improvements is C or better.
+	measure 'Homes Below C That Could Reach C' = CALCULATE([Homes], dim_band[below_c] = 1, fact_property[potential_band] IN {"A", "B", "C"})
+		formatString: #,0
+		displayFolder: What it takes
+
+	measure 'Share of Below-C Homes That Could Reach C' = DIVIDE([Homes Below C That Could Reach C], [Homes Below C])
+		formatString: 0.0%
+		displayFolder: What it takes
+
+	measure 'Heating Type Share' = DIVIDE([Homes], CALCULATE([Homes], ALL(fact_property[heating_type])))
+		formatString: 0.0%
+		displayFolder: Heating
+
+	measure 'Average Floor Area (m2)' = AVERAGE(fact_property[floor_area_m2])
+		formatString: 0
+		displayFolder: Homes
+
+	/// EPC modelled energy use (heating, hot water and lighting) times floor area.
+	measure 'Annual kWh' = SUM(fact_property[annual_kwh])
+		formatString: #,0
+		displayFolder: Cost
+
+	/// Homes on mains gas or electricity with a modelled kWh figure. Oil, LPG and solid-fuel homes have no price cap and are excluded.
+	measure 'Homes With Cost Estimate' = CALCULATE([Homes], dim_fuel[fuel_class] IN {"Mains gas", "Electricity"}, fact_property[annual_kwh] <> BLANK())
+		formatString: #,0
+		displayFolder: Cost
+
+	measure 'Cost Estimate Coverage' = DIVIDE([Homes With Cost Estimate], [Homes])
+		formatString: 0.0%
+		displayFolder: Cost
+
+	/// Unit rates only (no standing charge), GB-average Direct Debit rates from Ofgem. A modelled cost, not a bill.
+	measure 'Est Annual Cost Oct-Dec 2026 Cap (GBP)' = SUMX(VALUES(dim_fuel[fuel_class]), [Annual kWh] * LOOKUPVALUE(price_cap[unit_rate_p_per_kwh], price_cap[period], "Oct-Dec 2026", price_cap[fuel_class], dim_fuel[fuel_class]) / 100)
+		formatString: £#,0
+		displayFolder: Cost
+
+	/// Same method with the cap announced for Jan-Mar 2027.
+	measure 'Est Annual Cost Jan-Mar 2027 Cap (GBP)' = SUMX(VALUES(dim_fuel[fuel_class]), [Annual kWh] * LOOKUPVALUE(price_cap[unit_rate_p_per_kwh], price_cap[period], "Jan-Mar 2027", price_cap[fuel_class], dim_fuel[fuel_class]) / 100)
+		formatString: £#,0
+		displayFolder: Cost
+
+	measure 'Est Cost per Home Oct-Dec 2026 Cap (GBP)' = DIVIDE([Est Annual Cost Oct-Dec 2026 Cap (GBP)], [Homes With Cost Estimate])
+		formatString: £#,0
+		displayFolder: Cost
+
+	measure 'Est Cost per Home Jan-Mar 2027 Cap (GBP)' = DIVIDE([Est Annual Cost Jan-Mar 2027 Cap (GBP)], [Homes With Cost Estimate])
+		formatString: £#,0
+		displayFolder: Cost
+
+	/// The heating cost printed on the certificate, based on fuel prices when it was lodged, so it is not comparable to the cap-based estimate.
+	measure 'EPC Stated Heating Cost per Home (GBP)' = AVERAGE(fact_property[epc_heating_cost_gbp])
+		formatString: £#,0
+		displayFolder: Cost
+
+	measure 'CO2 per Home (tonnes)' = DIVIDE(SUM(fact_property[co2_tonnes]), [Homes])
+		formatString: 0.0
+		displayFolder: Homes
+
+	column Dummy
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Dummy = Int64.Type], {})
+			in
+				Source

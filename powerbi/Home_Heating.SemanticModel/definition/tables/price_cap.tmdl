@@ -1,0 +1,41 @@
+table price_cap
+
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column fuel_class
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fuel_class
+
+	column unit_rate_p_per_kwh
+		dataType: double
+		summarizeBy: none
+		sourceColumn: unit_rate_p_per_kwh
+
+	column standing_charge_p_per_day
+		dataType: double
+		summarizeBy: none
+		sourceColumn: standing_charge_p_per_day
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column retrieved
+		dataType: string
+		summarizeBy: none
+		sourceColumn: retrieved
+
+	partition price_cap = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "price_cap.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"period", type text}, {"fuel_class", type text}, {"unit_rate_p_per_kwh", type number}, {"standing_charge_p_per_day", type number}, {"source", type text}, {"retrieved", type text}}, "en-US")
+			in
+				Typed
