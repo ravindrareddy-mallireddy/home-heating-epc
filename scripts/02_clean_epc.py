@@ -49,11 +49,43 @@ def fuel_class(fuel, desc):
     return "Other"
 
 
+AGE_EDGES = [(1900, "Before 1900"), (1930, "1900-1929"), (1950, "1930-1949"), (1967, "1950-1966"), (1976, "1967-1975"),
+             (1983, "1976-1982"), (1991, "1983-1990"), (1996, "1991-1995"), (2003, "1996-2002"), (2007, "2003-2006")]
+
+
+def age_band(v):
+    """Map the mixed formats in the download (ranges, single years, Pre-1900, onwards) to one set of bands."""
+    t = (v or "").replace("England and Wales:", "").strip().lower()
+    if not t: return "Unknown"
+    if t.startswith(("pre", "before")): return "Before 1900"
+    if t.startswith("post") or "onwards" in t: return "2007 onwards"
+    m = re.match(r"^(\d{4})(?:-(\d{4}))?$", t)
+    if not m: return "Unknown"
+    y = int(m.group(1))
+    if y > 2026: return "Unknown"
+    for edge, label in AGE_EDGES:
+        if y < edge: return label
+    return "2007 onwards"
+
+
+def tenure_class(v):
+    t = (v or "").strip().lower()
+    return t if t in ("owner-occupied", "rented (social)", "rented (private)") else "unknown"
+
+
 def to_float(v):
     try:
         return float(v)
     except (TypeError, ValueError):
         return None
+
+
+def reader(fh):
+    """DictReader with upper-case headers: the real download uses lower-case names."""
+    rd = csv.reader(fh)
+    names = [h.strip().upper() for h in next(rd, [])]
+    rows = (dict(zip(names, r)) for r in rd)
+    return names, rows
 
 
 def rows_from(raw):
@@ -65,9 +97,9 @@ def rows_from(raw):
             z = zipfile.ZipFile(f)
             for n in z.namelist():
                 if n.lower().endswith(".csv"):
-                    yield f"{f}:{n}", csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig"))
+                    yield f"{f}:{n}", reader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig", newline=""))
         else:
-            yield f, csv.DictReader(open(f, encoding="utf-8-sig", newline=""))
+            yield f, reader(open(f, encoding="utf-8-sig", newline=""))
 
 
 def main():
@@ -78,8 +110,9 @@ def main():
     raw, out = pathlib.Path(a.raw), pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     best, stats = {}, collections.Counter()
-    for name, rd in rows_from(raw):
-        missing = [c for c in NEEDED if c not in (rd.fieldnames or [])]
+    for name, (fieldnames, rd) in rows_from(raw):
+        print("reading", name, flush=True)
+        missing = [c for c in NEEDED if c not in fieldnames]
         if missing:
             print(f"skipping {name}: missing columns {missing}", file=sys.stderr)
             stats["files_skipped"] += 1
@@ -105,7 +138,7 @@ def main():
         area, kwh_m2 = to_float(r["TOTAL_FLOOR_AREA"]), to_float(r["ENERGY_CONSUMPTION_CURRENT"])
         fc = fuel_class(r["MAIN_FUEL"], r["MAINHEAT_DESCRIPTION"])
         rows.append([len(rows) + 1, district, band, pot if pot in BANDS else "", r["PROPERTY_TYPE"], r["BUILT_FORM"],
-                     r["CONSTRUCTION_AGE_BAND"], r["TENURE"], heating_type(r["MAINHEAT_DESCRIPTION"], r["MAIN_FUEL"]), fc,
+                     age_band(r["CONSTRUCTION_AGE_BAND"]), tenure_class(r["TENURE"]), heating_type(r["MAINHEAT_DESCRIPTION"], r["MAIN_FUEL"]), fc,
                      area if area and area > 0 else "", round(area * kwh_m2) if area and area > 0 and kwh_m2 and kwh_m2 > 0 else "",
                      to_float(r["HEATING_COST_CURRENT"]) or "", to_float(r["CO2_EMISSIONS_CURRENT"]) or "",
                      stamp[:4]])
