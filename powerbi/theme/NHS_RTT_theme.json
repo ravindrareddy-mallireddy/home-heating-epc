@@ -1,0 +1,78 @@
+{
+  "name": "NHS RTT",
+  "dataColors": ["#005EB8", "#768692", "#DA291C", "#003087", "#41B6E6", "#00A499", "#ED8B00", "#330072"],
+  "background": "#FFFFFF",
+  "foreground": "#212B32",
+  "tableAccent": "#005EB8",
+  "good": "#007F3B",
+  "neutral": "#FFB81C",
+  "bad": "#DA291C",
+  "maximum": "#005EB8",
+  "center": "#E8EDEE",
+  "minimum": "#DA291C",
+  "null": "#AEB7BD",
+  "textClasses": {
+    "callout": { "fontSize": 34, "fontFace": "Segoe UI Semibold", "color": "#003087" },
+    "title": { "fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#003087" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#003087" },
+    "label": { "fontSize": 11, "fontFace": "Segoe UI", "color": "#425563" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#003087" } }, "fontSize": 14, "bold": true }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D8DDE0" } }, "radius": 8 }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F0F4F5" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F0F4F5" } }, "transparency": 0 }]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "title": [{ "show": false }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D8DDE0" } }, "radius": 8 }]
+      }
+    },
+    "card": {
+      "*": {
+        "title": [{ "show": false }],
+        "labels": [{ "fontSize": 32, "bold": true, "color": { "solid": { "color": "#003087" } } }],
+        "categoryLabels": [{ "show": true, "fontSize": 12, "color": { "solid": { "color": "#425563" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "data": [{ "mode": "Dropdown" }],
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#003087" } }, "bold": true, "textSize": 12 }],
+        "items": [{ "fontColor": { "solid": { "color": "#212B32" } }, "textSize": 12 }]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "valueAxis": [{ "gridlineColor": { "solid": { "color": "#E8EDEE" } } }],
+        "categoryAxis": [{ "gridlineShow": false }],
+        "lineStyles": [{ "strokeWidth": 3, "showMarker": false }],
+        "legend": [{ "position": "Top" }]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "valueAxis": [{ "gridlineColor": { "solid": { "color": "#E8EDEE" } } }],
+        "categoryAxis": [{ "gridlineShow": false }],
+        "labels": [{ "show": true, "fontSize": 11 }]
+      }
+    },
+    "barChart": {
+      "*": {
+        "valueAxis": [{ "gridlineShow": false }],
+        "labels": [{ "show": true, "fontSize": 11 }]
+      }
+    }
+  }
+}
