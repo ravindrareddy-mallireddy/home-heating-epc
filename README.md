@@ -1,6 +1,6 @@
 # Home heating in NG postcodes
 
-**Live interactive version:** https://data-projects-showcase.vercel.app/heating (explore the home heating data in the browser).
+**Live interactive version:** https://data-projects-showcase.vercel.app/heating (explore the home heating data in the browser). The code for it is in `site/`: plain HTML, CSS and JavaScript with SVG charts, no build step. Open `site/index.html` through any static server, for example `python3 -m http.server` inside that folder.
 
 Power BI portfolio project 2.
 
