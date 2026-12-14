@@ -15,17 +15,18 @@
 - The certificate's own `HEATING_COST_CURRENT` uses fuel prices from when it was lodged, so it is shown separately and is not comparable to the cap-based estimate.
 
 ## Results of the real run
-- 30,678,860 certificate rows read; 677,846 had an NG postcode; 433,135 properties remain after keeping the latest certificate each.
-- Energy bands: D 36.6%, C 35.8%, B 12.5%, E 11.6%, F 2.0%, A 1.1%, G 0.4%. Below C: 50.6% (219,263).
+- 30,678,860 certificate rows read; 677,846 had an NG postcode; 433,135 properties remain after keeping the latest certificate each. `scripts/02b_tidy_fact.py` then drops 1 home (see below), leaving 433,134.
+- Energy bands: D 36.6%, C 35.8%, B 12.5%, E 11.6%, F 2.0%, A 1.1%, G 0.4%. Below C: 50.6% (219,262).
 - Heating: gas boiler 84.3%, heat pump 1.7%.
 - Fuel class: mains gas 85.8%, electricity 9.8%, other 4.4%.
 - Tenure: owner-occupied 45.3%, unknown 19.9%, rented (social) 17.5%, rented (private) 17.2%.
 - Construction age and tenure text in the real data is messy (for example "England and Wales: 1967-1975", plain years, "Pre-1900"), so the cleaner groups them into 12 age bands and 4 tenure classes.
 - Cost estimate coverage: 95% of homes (the rest are oil, LPG or solid fuel).
 
-## Known gaps
-- NG30 has 1 home in the data but is missing from the district reference table, so it appears as a blank district in the report. I have not fixed this yet.
-- The "None recorded" heating type (544 homes) shows a very high cost per home in the cost chart. It is a tiny group and should be read with care.
+## Tidy step (`scripts/02b_tidy_fact.py`)
+- Drops the 1 home with district NG30. postcodes.io has no such district, so it is most likely a typing error on the certificate.
+- Blanks `annual_kwh` when it is above 100,000 kWh a year or not positive (964 homes). The largest value was over 1,000,000, which is a data error, and values like that skewed the average cost. These homes stay in every other count; they just have no cost estimate.
+- The cost chart in the report leaves out three heating groups: "None recorded" (544 homes) and the vague "Other" and "Other room heater" groups, because they are small and not meaningful.
 
 ## Limits to state in the write-up
 - Only homes with an EPC are in the data. This is not the whole housing stock, and homes sold or let are over-represented.

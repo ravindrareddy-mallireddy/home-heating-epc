@@ -4,11 +4,11 @@
 
 **Why it matters:** Heating firms, landlords and councils need to know where the least efficient homes are to target upgrades and funding. I have worked in the heating trade, so I wanted to see this for my own area.
 
-**Data:** Domestic Energy Performance Certificates (EPC) from the government register, cleaned with Python to the latest certificate for each property: 433,135 homes across 30 NG postcode districts. Cost estimates use Ofgem price cap unit rates (retrieved 13 December 2026). The report is in Power BI with a star schema and 18 DAX measures.
+**Data:** Domestic Energy Performance Certificates (EPC) from the government register, cleaned with Python to the latest certificate for each property: 433,134 homes across 29 NG postcode districts. Cost estimates use Ofgem price cap unit rates (retrieved 13 December 2026). The report is in Power BI with a star schema and 18 DAX measures.
 
 ## What I found
 
-- **Half of homes are below band C:** 50.6% (219,263 homes).
+- **Half of homes are below band C:** 50.6% (219,262 homes).
 - **Most could be fixed:** 88.9% of those could reach band C if they did every improvement their certificate recommends.
 - **Age matters most:** about 85% of pre-1900 homes are below band C, against under 5% of homes built since 2007.
 - **It varies by district:** NG32, NG33, NG23 and NG10 have about 60-70% below band C; NG1 (city centre) has 24%.
@@ -26,11 +26,11 @@
 ## What is weak
 
 - Only homes with an EPC are included, and homes that were sold or let are over-represented.
-- Energy use is modelled for standard occupancy, not measured. It covers heating, hot water and lighting.
-- Costs use Great Britain average rates without standing charges, and cover mains gas and electric homes only (95% of homes).
-- The cost chart shows very high figures for electric storage heating (about 6.5 thousand pounds a year) and for the 544 homes with no heating type recorded. I have not checked these against another source, so I would not quote them.
-- District-level areas are large, and NG30 (1 home) is missing from my district reference table.
-- The price cap rates were typed in by me from the Ofgem page, so check them before relying on the cost figures.
+- Energy use is modelled for standard occupancy, not measured. It covers heating, hot water and lighting, so the cost figures are not a household bill.
+- Costs use Great Britain average rates without standing charges, and cover mains gas and electric homes only (95% of homes). Electric storage heating comes out at about 6,300 pounds a year per home, which is high; I have not checked it against another source, so I would not quote it.
+- I removed 964 homes' energy figures that were impossible (over 100,000 kWh a year) and 1 home with a district that does not exist (NG30). The cost chart also leaves out three vague heating groups ("None recorded", "Other", "Other room heater").
+- District-level areas are large.
+- I typed the price cap rates in from the Ofgem page myself, so check them before relying on the cost figures.
 
 ## Tools and skills shown
 

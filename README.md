@@ -9,9 +9,9 @@ Power BI portfolio project 2.
 - Ofgem energy price cap unit rates (typed into `data/clean/price_cap.csv` with source and date).
 - Postcode-district centroids from postcodes.io (ONS data), for the map.
 
-## Result (433,135 homes with an EPC, 30 NG postcode districts)
+## Result (433,134 homes with an EPC, 29 NG postcode districts)
 
-- 50.6% of them (219,263) are rated below band C.
+- 50.6% of them (219,262) are rated below band C.
 - Of those, 88.9% could reach band C if they did every improvement the certificate recommends.
 - 84.3% heat with a gas boiler; 1.7% use a heat pump.
 - Before 1900 homes: about 85% are below band C. Homes built 2007 or later: under 5%.
@@ -24,8 +24,7 @@ Report pages (screenshots in `docs/screenshots/`): Overview, Districts, Cost and
 - [x] Real EPC download (8.34 GB) cleaned and checked: `docs/data_notes.md`
 - [x] Model and 3-page report built in Power BI on the web, numbers checked against the pipeline
 - [x] One-page write-up
-- [ ] Source and sanity-check the cost figures (see "What is weak" in the write-up)
-- [ ] Add NG30 to the district reference table
+- [ ] Check the price cap rates in `data/clean/price_cap.csv` against Ofgem, and sanity-check the cost figures (see "What is weak" in the write-up)
 
 ## Layout
 - `scripts/` numbered pipeline: reference data, clean EPC, summarise, build model, check model, make docs
@@ -40,6 +39,7 @@ Report pages (screenshots in `docs/screenshots/`): Overview, Districts, Cost and
 python3 scripts/01_reference_data.py
 # put the EPC download into data/raw/ first (docs/data_access.md)
 python3 scripts/02_clean_epc.py
+python3 scripts/02b_tidy_fact.py
 python3 scripts/03_summarise.py
 python3 scripts/04_build_tmdl.py
 python3 scripts/05_check_model.py
