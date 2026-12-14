@@ -1,5 +1,7 @@
 # Home heating in NG postcodes
 
+**Live interactive version:** https://data-projects-showcase.vercel.app/heating (explore the home heating data in the browser).
+
 Power BI portfolio project 2.
 
 **Question:** Which homes near me are expensive to heat, and what would it take to fix them?
