@@ -13,6 +13,7 @@
 - **Age matters most:** about 85% of pre-1900 homes are below band C, against under 5% of homes built since 2007.
 - **It varies by district:** NG32, NG33, NG23 and NG10 have about 60-70% below band C; NG1 (city centre) has 24%.
 - **Heating:** 84.3% of homes use a gas boiler and only 1.7% a heat pump, so most of the area still depends on gas.
+- **Cost:** at the October to December 2026 price cap a typical gas-boiler home uses about 1,300 pounds of energy a year, against about 2,200 for electric storage heating and about 1,100 for a heat pump. Across all homes with a gas or electric supply the average is about 1,320 pounds.
 
 ![Overview](screenshots/01_overview.jpg)
 ![Districts](screenshots/02_districts.jpg)
@@ -27,10 +28,10 @@
 
 - Only homes with an EPC are included, and homes that were sold or let are over-represented.
 - Energy use is modelled for standard occupancy, not measured. It covers heating, hot water and lighting, so the cost figures are not a household bill.
-- Costs use Great Britain average rates without standing charges, and cover mains gas and electric homes only (95% of homes). Electric storage heating comes out at about 6,300 pounds a year per home, which is high; I have not checked it against another source, so I would not quote it.
-- I removed 964 homes' energy figures that were impossible (over 100,000 kWh a year) and 1 home with a district that does not exist (NG30). The cost chart also leaves out three vague heating groups ("None recorded", "Other", "Other room heater").
+- The certificates give primary energy, so I convert it to delivered energy with the official factors (gas 1.22 or 1.130, electricity 3.07 or 1.501). The certificate does not say which version of the method it used, so I worked that out from the data. For gas homes this can be out by about 8% in the year of the switch.
+- Costs use Great Britain average rates without standing charges, and cover mains gas and electric homes only (95% of homes). I checked the rates against the Ofgem page on 14 December 2026.
+- I removed 964 homes' energy figures that were impossible (over 100,000 kWh a year) and 1 home with a district that does not exist (NG30). The cost chart shows only the five heating types where nearly every home has a cost.
 - District-level areas are large.
-- I typed the price cap rates in from the Ofgem page myself, so check them before relying on the cost figures.
 
 ## Tools and skills shown
 

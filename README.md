@@ -24,7 +24,8 @@ Report pages (screenshots in `docs/screenshots/`): Overview, Districts, Cost and
 - [x] Real EPC download (8.34 GB) cleaned and checked: `docs/data_notes.md`
 - [x] Model and 3-page report built in Power BI on the web, numbers checked against the pipeline
 - [x] One-page write-up
-- [ ] Check the price cap rates in `data/clean/price_cap.csv` against Ofgem, and sanity-check the cost figures (see "What is weak" in the write-up)
+- [x] Price cap rates checked against the Ofgem page (14 December 2026)
+- [x] Cost figures use delivered energy, not primary energy (`docs/data_notes.md`)
 
 ## Layout
 - `scripts/` numbered pipeline: reference data, clean EPC, summarise, build model, check model, make docs

@@ -71,7 +71,7 @@ Average Floor Area (m2) = AVERAGE(fact_property[floor_area_m2])
 ```dax
 Annual kWh = SUM(fact_property[annual_kwh])
 ```
-- Format: `#,0`  |  Display folder: Cost  |  EPC modelled energy use (heating, hot water and lighting) times floor area.
+- Format: `#,0`  |  Display folder: Cost  |  Estimated delivered energy (heating, hot water and lighting): the certificate's modelled primary energy times floor area, divided by the primary energy factor for the fuel (scripts/02b_tidy_fact.py).
 
 ## Homes With Cost Estimate
 

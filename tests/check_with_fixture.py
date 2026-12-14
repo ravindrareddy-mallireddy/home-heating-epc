@@ -10,4 +10,5 @@ for f in (ROOT / "data" / "clean").glob("*.csv"):
 raw = tmp / "raw"; raw.mkdir()
 shutil.copy(ROOT / "tests" / "fixtures" / "sample_fake_epc.csv", raw)
 subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "02_clean_epc.py"), "--raw", str(raw), "--out", str(tmp)], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "02b_tidy_fact.py"), "--clean", str(tmp)], check=True, stdout=subprocess.DEVNULL)
 sys.exit(subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "05_check_model.py"), "--clean", str(tmp)]).returncode)

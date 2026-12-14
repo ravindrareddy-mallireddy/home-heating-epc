@@ -10,7 +10,7 @@ MI, MT, MN = "Int64.Type", "type text", "type number"
 
 fact_cols = [("property_id", I, MI), ("district", S, MT), ("energy_band", S, MT), ("potential_band", S, MT),
              ("property_type", S, MT), ("built_form", S, MT), ("construction_age_band", S, MT), ("tenure", S, MT),
-             ("heating_type", S, MT), ("fuel_class", S, MT), ("floor_area_m2", D, MN), ("annual_kwh", I, MI),
+             ("heating_type", S, MT), ("fuel_class", S, MT), ("floor_area_m2", D, MN), ("primary_kwh", I, MI), ("annual_kwh", I, MI),
              ("epc_heating_cost_gbp", D, MN), ("co2_tonnes", D, MN), ("lodgement_year", I, MI)]
 visible = {"property_type", "built_form", "construction_age_band", "tenure", "heating_type", "lodgement_year", "potential_band"}
 m.csv_table("fact_property", "fact_property.csv", fact_cols,
@@ -39,7 +39,7 @@ m.measures_table([
  ("Share of Below-C Homes That Could Reach C", "DIVIDE([Homes Below C That Could Reach C], [Homes Below C])", "0.0%", "What it takes", None),
  ("Heating Type Share", f"DIVIDE([Homes], CALCULATE([Homes], ALL({F}[heating_type])))", "0.0%", "Heating", None),
  ("Average Floor Area (m2)", f"AVERAGE({F}[floor_area_m2])", "0", "Homes", None),
- ("Annual kWh", f"SUM({F}[annual_kwh])", "#,0", "Cost", "EPC modelled energy use (heating, hot water and lighting) times floor area."),
+ ("Annual kWh", f"SUM({F}[annual_kwh])", "#,0", "Cost", "Estimated delivered energy (heating, hot water and lighting): the certificate's modelled primary energy times floor area, divided by the primary energy factor for the fuel (scripts/02b_tidy_fact.py)."),
  ("Homes With Cost Estimate", f"CALCULATE([Homes], {GE})", "#,0", "Cost", "Homes on mains gas or electricity with a modelled kWh figure. Oil, LPG and solid-fuel homes have no price cap and are excluded."),
  ("Cost Estimate Coverage", "DIVIDE([Homes With Cost Estimate], [Homes])", "0.0%", "Cost", None),
  ("Est Annual Cost Oct-Dec 2026 Cap (GBP)", cost("Oct-Dec 2026"), "£#,0", "Cost", "Unit rates only (no standing charge), GB-average Direct Debit rates from Ofgem. A modelled cost, not a bill."),

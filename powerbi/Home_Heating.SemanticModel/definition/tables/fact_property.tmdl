@@ -60,6 +60,12 @@ table fact_property
 		summarizeBy: none
 		sourceColumn: floor_area_m2
 
+	column primary_kwh
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: primary_kwh
+
 	column annual_kwh
 		dataType: int64
 		isHidden
@@ -89,6 +95,6 @@ table fact_property
 			let
 				Source = Csv.Document(File.Contents(DataFolder & "fact_property.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				Typed = Table.TransformColumnTypes(Promoted, {{"property_id", Int64.Type}, {"district", type text}, {"energy_band", type text}, {"potential_band", type text}, {"property_type", type text}, {"built_form", type text}, {"construction_age_band", type text}, {"tenure", type text}, {"heating_type", type text}, {"fuel_class", type text}, {"floor_area_m2", type number}, {"annual_kwh", Int64.Type}, {"epc_heating_cost_gbp", type number}, {"co2_tonnes", type number}, {"lodgement_year", Int64.Type}}, "en-US")
+				Typed = Table.TransformColumnTypes(Promoted, {{"property_id", Int64.Type}, {"district", type text}, {"energy_band", type text}, {"potential_band", type text}, {"property_type", type text}, {"built_form", type text}, {"construction_age_band", type text}, {"tenure", type text}, {"heating_type", type text}, {"fuel_class", type text}, {"floor_area_m2", type number}, {"primary_kwh", Int64.Type}, {"annual_kwh", Int64.Type}, {"epc_heating_cost_gbp", type number}, {"co2_tonnes", type number}, {"lodgement_year", Int64.Type}}, "en-US")
 			in
 				Typed

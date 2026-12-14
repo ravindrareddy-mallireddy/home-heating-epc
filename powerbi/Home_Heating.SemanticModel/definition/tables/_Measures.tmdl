@@ -42,7 +42,7 @@ table _Measures
 		formatString: 0
 		displayFolder: Homes
 
-	/// EPC modelled energy use (heating, hot water and lighting) times floor area.
+	/// Estimated delivered energy (heating, hot water and lighting): the certificate's modelled primary energy times floor area, divided by the primary energy factor for the fuel (scripts/02b_tidy_fact.py).
 	measure 'Annual kWh' = SUM(fact_property[annual_kwh])
 		formatString: #,0
 		displayFolder: Cost
