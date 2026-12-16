@@ -6,7 +6,7 @@
 - Drop rows whose current rating is not A to G (the data contains `INVALID!` and similar values).
 - Location is reduced to postcode district. Address, full postcode and UPRN are dropped (see `docs/licensing_notice.md`).
 - `heating_type` is derived from `MAINHEAT_DESCRIPTION` and `MAIN_FUEL` with simple text rules. The real run gave a small `Other` share (see the results below).
-- `annual_kwh` = `ENERGY_CONSUMPTION_CURRENT` (kWh/m2/year) times `TOTAL_FLOOR_AREA`.
+- `annual_kwh` = `ENERGY_CONSUMPTION_CURRENT` (kWh/m2/year) times `TOTAL_FLOOR_AREA`. This is still primary energy; the tidy step below converts it to delivered energy.
 
 ## Cost model
 - **The energy figure is primary energy, so I convert it.** The certificate field `ENERGY_CONSUMPTION_CURRENT` (kWh per m2 per year) is primary energy, which counts the energy lost making and delivering the fuel. The price cap is a price per delivered kWh. Using primary energy directly made electric homes look about three times too expensive (electric storage came out near 6,300 pounds a year). `scripts/02b_tidy_fact.py` divides by the primary energy factor for the fuel, giving `annual_kwh` (estimated delivered energy). The original value is kept as `primary_kwh`.

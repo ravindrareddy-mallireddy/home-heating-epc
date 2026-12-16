@@ -5,7 +5,7 @@ Power BI Desktop is free and runs only on Windows. A free licence is enough to b
 **Before this**: download the EPC data and run the pipeline (`docs/data_access.md`). `data/clean/fact_property.csv` must exist.
 
 ## 1. Load the data
-Clone the repo (or copy it across, including `data\clean\`). In Desktop: **Home → Get data → Text/CSV** and load `fact_property.csv`, `dim_district.csv`, `dim_band.csv`, `dim_fuel.csv`, `price_cap.csv`. Check types: `annual_kwh` Whole number, `floor_area_m2` and `co2_tonnes` Decimal, `latitude`/`longitude` Decimal.
+Clone the repo (or copy it across, including `data\clean\`). In Desktop: **Home → Get data → Text/CSV** and load `fact_property.csv`, `dim_district.csv`, `dim_band.csv`, `dim_fuel.csv`, `price_cap.csv`. Check types: `primary_kwh` and `annual_kwh` Whole number, `floor_area_m2` and `co2_tonnes` Decimal, `latitude`/`longitude` Decimal.
 
 ## 2. Model
 - Sort `dim_band[energy_band]` by `sort`. Set `dim_district[latitude]`/`[longitude]` data categories to Latitude/Longitude.
@@ -16,7 +16,7 @@ Clone the repo (or copy it across, including `data\clean\`). In Desktop: **Home 
 Paste each from `docs/dax_measures.md`, in order.
 
 ## 4. Check
-Run `python3 scripts/03_summarise.py` and compare: `Homes` must equal the homes count, and `Share Below C` must equal the below-band-C percentage it prints. If not, stop and tell me.
+Run `python3 scripts/03_summarise.py` and compare: `Homes` must equal the homes count, and `Share Below C` must equal the below-band-C percentage it prints. If they differ, check the column types from step 1 before going further.
 
 ## 5. Report pages (suggested)
 1. **Where:** map of districts sized by `Homes`, coloured by `Share Below C`, plus a table of `District Rank by Share Below C` (top 10).

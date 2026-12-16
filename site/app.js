@@ -1,12 +1,10 @@
 (() => {
   const D = window.DATA, E = D.epc;
-  const BLUE = "#005eb8", ORANGE = "#c2540a", LIGHT = "#b9cde6";
+  const BLUE = "#005eb8", LIGHT = "#b9cde6";
   const NS = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
   const fmt = (n) => (n == null ? "n/a" : Math.round(n).toLocaleString("en-GB"));
   const pct = (x, d = 1) => (x == null ? "n/a" : (x * 100).toFixed(d) + "%");
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const monthLabel = (m, long) => { const [y, mo] = m.split("-"); return MON[+mo - 1] + " " + (long ? y : y.slice(2)); };
 
   function svg(tag, attrs = {}, parent) {
     const e = document.createElementNS(NS, tag);
@@ -72,7 +70,7 @@
     });
   }
 
-  /* ================= PROJECT 2 ================= */
+  /* ---------- energy certificates ---------- */
   const AGE_ORDER = ["Before 1900", "1900-1929", "1930-1949", "1950-1966", "1967-1975", "1976-1982", "1983-1990", "1991-1995", "1996-2002", "2003-2006", "2007 onwards", "Unknown"];
   const BANDS = "ABCDEFG".split("");
   const districts = Object.keys(E).filter((k) => k !== "NG").sort((a, b) => (+a.slice(2)) - (+b.slice(2)));
@@ -131,7 +129,7 @@
     $("#band-sub").textContent = "Homes in each band (A best, G worst), " + (ES.d === "NG" ? "all NG" : ES.d);
     const W = Math.max(280, host.clientWidth), H = 190, L = 8, R = 8, T = 18, B = 24;
     const max = Math.max(...e.bands), bw = (W - L - R) / 7;
-    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "presentation" }, host);
+    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Homes by energy band" }, host);
     BANDS.forEach((b, i) => {
       const v = e.bands[i], bh = (v / max) * (H - T - B), x = L + i * bw + bw * 0.2, w = bw * 0.6, y = H - B - bh;
       const r = svg("path", { d: `M${x} ${H - B}V${y + 4}Q${x} ${y} ${x + 4} ${y}H${x + w - 4}Q${x + w} ${y} ${x + w} ${y + 4}V${H - B}Z`, fill: i < 3 ? LIGHT : BLUE, tabindex: 0, "aria-label": `Band ${b}: ${fmt(v)} homes` }, s);

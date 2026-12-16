@@ -9,3 +9,4 @@
 7. **Checking the model.** DAX queries in the web editor gave 433,134 homes and 219,262 below band C, matching the pipeline.
 8. **Report.** Three pages: Overview (cards, energy bands, heating types, district dropdown), Districts (ranked bar chart and table) and Cost and age (cost per home by heating type, share below C by age band).
 9. **Write-up.** `docs/one_page_writeup.md`.
+10. **Web page.** `08_make_site_data.py` writes district totals to `site/data.js`, and `site/` shows them as an interactive map and charts in plain HTML, CSS and JavaScript.

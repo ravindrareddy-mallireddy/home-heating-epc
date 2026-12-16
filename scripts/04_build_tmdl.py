@@ -34,7 +34,7 @@ m.measures_table([
  ("Homes Below C", "CALCULATE([Homes], dim_band[below_c] = 1)", "#,0", "Homes", "Current band D, E, F or G."),
  ("Share Below C", "DIVIDE([Homes Below C], [Homes])", "0.0%", "Homes", None),
  ("Share Below C (min 200 homes)", "IF([Homes] >= 200, [Share Below C])", "0.0%", "Ranking", "Blank for areas with fewer than 200 homes so small areas do not top the ranking."),
- ("District Rank by Share Below C", "RANKX(ALL(dim_district[district]), [Share Below C (min 200 homes)], , DESC, DENSE)", "0", "Ranking", "1 = highest share of homes below band C."),
+ ("District Rank by Share Below C", "IF(NOT ISBLANK([Share Below C (min 200 homes)]), RANKX(ALL(dim_district[district]), [Share Below C (min 200 homes)], , DESC, DENSE))", "0", "Ranking", "1 = highest share of homes below band C. Blank for districts with fewer than 200 homes."),
  ("Homes Below C That Could Reach C", 'CALCULATE([Homes], dim_band[below_c] = 1, fact_property[potential_band] IN {"A", "B", "C"})', "#,0", "What it takes", "Homes below C whose EPC potential rating after recommended improvements is C or better."),
  ("Share of Below-C Homes That Could Reach C", "DIVIDE([Homes Below C That Could Reach C], [Homes Below C])", "0.0%", "What it takes", None),
  ("Heating Type Share", f"DIVIDE([Homes], CALCULATE([Homes], ALL({F}[heating_type])))", "0.0%", "Heating", None),
@@ -47,7 +47,7 @@ m.measures_table([
  ("Est Cost per Home Oct-Dec 2026 Cap (GBP)", "DIVIDE([Est Annual Cost Oct-Dec 2026 Cap (GBP)], [Homes With Cost Estimate])", "£#,0", "Cost", None),
  ("Est Cost per Home Jan-Mar 2027 Cap (GBP)", "DIVIDE([Est Annual Cost Jan-Mar 2027 Cap (GBP)], [Homes With Cost Estimate])", "£#,0", "Cost", None),
  ("EPC Stated Heating Cost per Home (GBP)", f"AVERAGE({F}[epc_heating_cost_gbp])", "£#,0", "Cost", "The heating cost printed on the certificate, based on fuel prices when it was lodged, so it is not comparable to the cap-based estimate."),
- ("CO2 per Home (tonnes)", f"DIVIDE(SUM({F}[co2_tonnes]), [Homes])", "0.0", "Homes", None),
+ ("CO2 per Home (tonnes)", f"AVERAGE({F}[co2_tonnes])", "0.0", "Homes", "Average over homes whose certificate has a CO2 figure."),
 ])
 m.finish([
     ("fact_to_dim_district", f"{F}.district", "dim_district.district"),

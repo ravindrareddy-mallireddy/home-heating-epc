@@ -1,6 +1,6 @@
-"""Print a sanity summary of data/clean/fact_property.csv after you have run 02_clean_epc.py.
+"""Print a sanity summary of data/clean/fact_property.csv after you have run 02_clean_epc.py and 02b_tidy_fact.py.
 
-Paste the output back to check the data looks right before building the report.
+Read the output to check the data looks right before building the report.
 """
 import collections, csv, pathlib, sys
 

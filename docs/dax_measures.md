@@ -34,9 +34,9 @@ Share Below C (min 200 homes) = IF([Homes] >= 200, [Share Below C])
 ## District Rank by Share Below C
 
 ```dax
-District Rank by Share Below C = RANKX(ALL(dim_district[district]), [Share Below C (min 200 homes)], , DESC, DENSE)
+District Rank by Share Below C = IF(NOT ISBLANK([Share Below C (min 200 homes)]), RANKX(ALL(dim_district[district]), [Share Below C (min 200 homes)], , DESC, DENSE))
 ```
-- Format: `0`  |  Display folder: Ranking  |  1 = highest share of homes below band C.
+- Format: `0`  |  Display folder: Ranking  |  1 = highest share of homes below band C. Blank for districts with fewer than 200 homes.
 
 ## Homes Below C That Could Reach C
 
@@ -125,6 +125,6 @@ EPC Stated Heating Cost per Home (GBP) = AVERAGE(fact_property[epc_heating_cost_
 ## CO2 per Home (tonnes)
 
 ```dax
-CO2 per Home (tonnes) = DIVIDE(SUM(fact_property[co2_tonnes]), [Homes])
+CO2 per Home (tonnes) = AVERAGE(fact_property[co2_tonnes])
 ```
-- Format: `0.0`  |  Display folder: Homes
+- Format: `0.0`  |  Display folder: Homes  |  Average over homes whose certificate has a CO2 figure.

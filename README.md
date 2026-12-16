@@ -1,40 +1,48 @@
 # Home heating in NG postcodes
 
-**Live interactive version:** https://home-heating-ng-postcodes.vercel.app (explore the home heating data in the browser). The code for it is in `site/`: plain HTML, CSS and JavaScript with SVG charts, no build step. Open `site/index.html` through any static server, for example `python3 -m http.server` inside that folder.
+**Question:** Which homes in the NG postcodes are expensive to heat, and what would it take to fix them?
 
-Power BI portfolio project 2.
+**Live interactive version:** https://home-heating-ng-postcodes.vercel.app (pick a district on the map to filter every chart).
 
-**Question:** Which homes near me are expensive to heat, and what would it take to fix them?
+![Overview page of the Power BI report](docs/screenshots/01_overview.jpg)
 
-**Data**
-- Domestic Energy Performance Certificates (EPC), England and Wales, from the government's *Get energy performance of buildings data* service. **You must download this yourself**: the bulk download needs a GOV.UK One Login sign-in. See `docs/data_access.md`.
-- Ofgem energy price cap unit rates (typed into `data/clean/price_cap.csv` with source and date).
-- Postcode-district centroids from postcodes.io (ONS data), for the map.
+## What I found (433,134 homes with an EPC, 29 NG postcode districts)
 
-## Result (433,134 homes with an EPC, 29 NG postcode districts)
+- **Half are below band C:** 50.6% (219,262 homes) are rated D to G.
+- **Most could be fixed:** 88.9% of those could reach band C if they did every improvement their certificate recommends.
+- **Age matters most:** about 85% of homes built before 1900 are below band C, against 4% of homes built from 2007.
+- **It varies by district:** NG32, NG33, NG23 and NG10 have 60-70% below band C. NG1 (city centre) has 24%.
+- **Gas dominates:** 84.3% heat with a gas boiler and 1.7% with a heat pump.
+- **Cost:** at the October to December 2026 price cap the modelled energy cost is about £1,300 a year for a gas-boiler home, £2,200 for electric storage heating and £1,100 for a heat pump. The average across gas and electric homes is about £1,320.
 
-- 50.6% of them (219,262) are rated below band C.
-- Of those, 88.9% could reach band C if they did every improvement the certificate recommends.
-- 84.3% heat with a gas boiler; 1.7% use a heat pump.
-- Before 1900 homes: about 85% are below band C. Homes built 2007 or later: under 5%.
-- The worst districts are NG32, NG33, NG23 and NG10 (about 60-70% below band C); NG1 is the best at 24%.
+The one-page write-up with recommendations is [`docs/one_page_writeup.md`](docs/one_page_writeup.md).
 
-Report pages (screenshots in `docs/screenshots/`): Overview, Districts, Cost and age. The one-page write-up is `docs/one_page_writeup.md`, and how I built it is `docs/plan.md`.
+## Data
+- **Domestic Energy Performance Certificates** (England and Wales) from the government's *Get energy performance of buildings data* service: 30.7 million certificate rows, an 8.34 GB download that needs a GOV.UK One Login sign-in ([`docs/data_access.md`](docs/data_access.md)).
+- **Ofgem price cap unit rates** for Oct-Dec 2026 and Jan-Mar 2027, typed into `data/clean/price_cap.csv` with source and date.
+- **Postcode-district centroids** from postcodes.io (ONS data), for the map.
 
-## Status
-- [x] Reference data, cleaning pipeline and semantic model (TMDL)
-- [x] Real EPC download (8.34 GB) cleaned and checked: `docs/data_notes.md`
-- [x] Model and 3-page report built in Power BI on the web, numbers checked against the pipeline
-- [x] One-page write-up
-- [x] Price cap rates checked against the Ofgem page (14 December 2026)
-- [x] Cost figures use delivered energy, not primary energy (`docs/data_notes.md`)
+## Method
+1. **Clean in Python** (`scripts/02_clean_epc.py`): stream the zip, keep NG postcodes, keep the latest certificate per property (the register also holds replaced ones), drop invalid ratings, cut location down to postcode district and group the messy age and tenure text.
+2. **Tidy** (`scripts/02b_tidy_fact.py`): drop 1 home in a district that does not exist (NG30), blank 964 impossible energy values (over 100,000 kWh a year), and convert the certificate's *primary* energy to *delivered* energy with the official SAP factors so it can be priced at the price cap. Without this step, electric homes came out about three times too expensive.
+3. **Model** (`scripts/04_build_tmdl.py`): a star schema written as TMDL, with `fact_property`, district, band and fuel dimensions, an unconnected price cap table and 18 DAX measures ([`docs/dax_measures.md`](docs/dax_measures.md)).
+4. **Check**: `scripts/05_check_model.py` checks the TMDL against the CSVs, and DAX queries in Power BI gave the same 433,134 homes and 219,262 below band C as the pipeline.
+5. **Report**: three Power BI pages (Overview, Districts, Cost and age), built in Power BI on the web on a free licence. The steps are in [`docs/plan.md`](docs/plan.md), and every cleaning rule is in [`docs/data_notes.md`](docs/data_notes.md).
+
+## Limits
+- Only homes with an EPC are included, and homes that have been sold or let are over-represented.
+- Energy use is modelled for standard occupancy, not metered, and covers heating, hot water and lighting. The cost is not a household bill.
+- Costs use Great Britain average Direct Debit unit rates without standing charges, and cover mains-gas and electric homes only (95% of homes).
+- The certificates do not say which version of the SAP method they used, so I inferred it from the data. For gas homes this can be out by about 8% around the switch.
+- Postcode districts are large areas.
 
 ## Layout
-- `scripts/` numbered pipeline: reference data, clean EPC, summarise, build model, check model, make docs
-- `data/raw/` the EPC download (**not committed**: address data is under OS and Royal Mail terms)
-- `data/clean/` reference tables, plus `fact_property.csv` once you run the cleaner (contains no address, full postcode or UPRN)
-- `powerbi/Home_Heating.SemanticModel/` the model as TMDL text files
-- `docs/` plan, one-page write-up, data access, licensing, data notes, DAX measures, Windows setup, screenshots
+- `scripts/` numbered pipeline: reference data, clean, tidy, summarise, build model, check model, make docs, Excel workbook, site data
+- `data/raw/` the EPC download (**not committed**: address and postcode data is under Ordnance Survey and Royal Mail terms, see [`docs/licensing_notice.md`](docs/licensing_notice.md))
+- `data/clean/` reference tables and `fact_property.csv` (one row per home: no address, full postcode or UPRN, location is the postcode district only)
+- `powerbi/` the semantic model as TMDL text files, and the report theme
+- `site/` the live page: plain HTML, CSS and JavaScript with SVG charts, no build step. `site/data.js` holds district totals only.
+- `docs/` write-up, plan, data notes, DAX measures, data access, licensing, Windows setup, screenshots
 - `tests/` a FAKE sample EPC file used only to test the cleaning logic
 
 ## Run it
@@ -46,7 +54,8 @@ python3 scripts/02b_tidy_fact.py
 python3 scripts/03_summarise.py
 python3 scripts/04_build_tmdl.py
 python3 scripts/05_check_model.py
+python3 scripts/08_make_site_data.py
 ```
-`python3 tests/check_with_fixture.py` checks the model against a small fake sample without needing the real data.
+`python3 tests/check_with_fixture.py` runs the cleaner on a small fake sample and checks the model against it, without the real data.
 
-`scripts/07_make_excel.py` packs the clean tables into one Excel workbook. I used it because Power BI on the web (free licence) cannot read local CSV files, so I uploaded the workbook to OneDrive and pointed the model at it.
+`scripts/07_make_excel.py` packs the clean tables into one Excel workbook (needs `openpyxl`). Power BI on the web cannot read local CSV files, so I uploaded the workbook to OneDrive and built the model from it. To serve the site locally, run `python3 -m http.server` inside `site/`.
