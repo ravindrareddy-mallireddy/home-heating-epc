@@ -89,6 +89,18 @@ table fact_property
 		summarizeBy: none
 		sourceColumn: lodgement_year
 
+	/// Sort order for construction_age_band: first year of the band, Before 1900 first, Unknown last.
+	column age_band_order = IF(fact_property[construction_age_band] = "Before 1900", 1899, IFERROR(VALUE(LEFT(fact_property[construction_age_band], 4)), 9999))
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+	/// Construction age band, sorted oldest first. Use this on chart axes.
+	column age_band = fact_property[construction_age_band]
+		dataType: string
+		summarizeBy: none
+		sortByColumn: age_band_order
+
 	partition fact_property = m
 		mode: import
 		source =

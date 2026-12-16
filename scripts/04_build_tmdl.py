@@ -13,8 +13,14 @@ fact_cols = [("property_id", I, MI), ("district", S, MT), ("energy_band", S, MT)
              ("heating_type", S, MT), ("fuel_class", S, MT), ("floor_area_m2", D, MN), ("primary_kwh", I, MI), ("annual_kwh", I, MI),
              ("epc_heating_cost_gbp", D, MN), ("co2_tonnes", D, MN), ("lodgement_year", I, MI)]
 visible = {"property_type", "built_form", "construction_age_band", "tenure", "heating_type", "lodgement_year", "potential_band"}
+AGE = "fact_property[construction_age_band]"
+# Power BI will not sort a column by a calculated column built from it, so age_band copies the band and sorts by age_band_order.
+age_cols = [("age_band_order", I, f'IF({AGE} = "Before 1900", 1899, IFERROR(VALUE(LEFT({AGE}, 4)), 9999))',
+             "Sort order for construction_age_band: first year of the band, Before 1900 first, Unknown last."),
+            ("age_band", S, AGE, "Construction age band, sorted oldest first. Use this on chart axes.")]
 m.csv_table("fact_property", "fact_property.csv", fact_cols,
-            hidden_cols={c for c, _, _ in fact_cols if c not in visible})
+            hidden_cols={c for c, _, _ in fact_cols if c not in visible} | {"age_band_order"},
+            sorts={"age_band": "age_band_order"}, calc_cols=age_cols)
 m.csv_table("dim_district", "dim_district.csv", [("district", S, MT), ("latitude", D, MN), ("longitude", D, MN), ("local_authorities", S, MT)],
             keys={"district"}, categories={"latitude": "Latitude", "longitude": "Longitude"},
             formats={"latitude": "0.00000", "longitude": "0.00000"})
@@ -46,6 +52,7 @@ m.measures_table([
  ("Est Annual Cost Jan-Mar 2027 Cap (GBP)", cost("Jan-Mar 2027"), "£#,0", "Cost", "Same method with the cap announced for Jan-Mar 2027."),
  ("Est Cost per Home Oct-Dec 2026 Cap (GBP)", "DIVIDE([Est Annual Cost Oct-Dec 2026 Cap (GBP)], [Homes With Cost Estimate])", "£#,0", "Cost", None),
  ("Est Cost per Home Jan-Mar 2027 Cap (GBP)", "DIVIDE([Est Annual Cost Jan-Mar 2027 Cap (GBP)], [Homes With Cost Estimate])", "£#,0", "Cost", None),
+ ("Est Cost per Home Label", 'FORMAT([Est Cost per Home Oct-Dec 2026 Cap (GBP)], "£#,0")', None, "Cost", "Text version of the cost per home, so the card shows the full figure instead of a rounded 1K."),
  ("EPC Stated Heating Cost per Home (GBP)", f"AVERAGE({F}[epc_heating_cost_gbp])", "£#,0", "Cost", "The heating cost printed on the certificate, based on fuel prices when it was lodged, so it is not comparable to the cap-based estimate."),
  ("CO2 per Home (tonnes)", f"AVERAGE({F}[co2_tonnes])", "0.0", "Homes", "Average over homes whose certificate has a CO2 figure."),
 ])

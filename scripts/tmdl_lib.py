@@ -60,12 +60,18 @@ class Model:
                 Typed
 """
 
-    def csv_table(self, name, file, cols, hidden_cols=(), keys=(), sorts=None, categories=None, formats=None):
-        """cols: list of (column, tmdl dtype, m type). Writes tables/<name>.tmdl."""
+    def csv_table(self, name, file, cols, hidden_cols=(), keys=(), sorts=None, categories=None, formats=None, calc_cols=()):
+        """cols: list of (column, tmdl dtype, m type). Writes tables/<name>.tmdl.
+        calc_cols: list of (column, tmdl dtype, dax, description) for DAX calculated columns."""
         sorts, categories, formats = sorts or {}, categories or {}, formats or {}
         body = f"table {name}\n"
         for c, dt, mt in cols:
             body += self.col(c, dt, fmt=formats.get(c), sort=sorts.get(c), hidden=c in hidden_cols, key=c in keys, category=categories.get(c))
+        for c, dt, dax, desc in calc_cols:
+            body += f"\n    /// {desc}\n    column {c} = {dax}\n        dataType: {dt}\n"
+            if c in hidden_cols: body += "        isHidden\n"
+            body += "        summarizeBy: none\n"
+            if sorts.get(c): body += f"        sortByColumn: {sorts[c]}\n"
         body += self.csv_partition(name, file, [(c, mt) for c, _, mt in cols])
         self.write(f"definition/tables/{name}.tmdl", body)
         self.tables.append(name)
@@ -78,11 +84,13 @@ class Model:
         self.tables.append(name)
 
     def measures_table(self, measures):
-        """measures: list of (name, dax, format, folder, description|None)."""
+        """measures: list of (name, dax, format|None, folder, description|None). Format None = text measure."""
         body = "table _Measures\n    isHidden\n"
         for n, e, f, d, desc in measures:
             if desc: body += f"\n    /// {desc}"
-            body += f"\n    measure '{n}' = {e}\n        formatString: {f}\n        displayFolder: {d}\n"
+            body += f"\n    measure '{n}' = {e}\n"
+            if f: body += f"        formatString: {f}\n"
+            body += f"        displayFolder: {d}\n"
         body += """
     column Dummy
         dataType: int64

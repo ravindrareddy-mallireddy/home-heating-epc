@@ -115,6 +115,13 @@ Est Cost per Home Jan-Mar 2027 Cap (GBP) = DIVIDE([Est Annual Cost Jan-Mar 2027 
 ```
 - Format: `£#,0`  |  Display folder: Cost
 
+## Est Cost per Home Label
+
+```dax
+Est Cost per Home Label = FORMAT([Est Cost per Home Oct-Dec 2026 Cap (GBP)], "£#,0")
+```
+- Format: none (text measure)  |  Display folder: Cost  |  Text version of the cost per home, so the card shows the full figure instead of a rounded 1K.
+
 ## EPC Stated Heating Cost per Home (GBP)
 
 ```dax

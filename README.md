@@ -25,7 +25,7 @@ The one-page write-up with recommendations is [`docs/one_page_writeup.md`](docs/
 ## Method
 1. **Clean in Python** (`scripts/02_clean_epc.py`): stream the zip, keep NG postcodes, keep the latest certificate per property (the register also holds replaced ones), drop invalid ratings, cut location down to postcode district and group the messy age and tenure text.
 2. **Tidy** (`scripts/02b_tidy_fact.py`): drop 1 home in a district that does not exist (NG30), blank 964 impossible energy values (over 100,000 kWh a year), and convert the certificate's *primary* energy to *delivered* energy with the official SAP factors so it can be priced at the price cap. Without this step, electric homes came out about three times too expensive.
-3. **Model** (`scripts/04_build_tmdl.py`): a star schema written as TMDL, with `fact_property`, district, band and fuel dimensions, an unconnected price cap table and 18 DAX measures ([`docs/dax_measures.md`](docs/dax_measures.md)).
+3. **Model** (`scripts/04_build_tmdl.py`): a star schema written as TMDL, with `fact_property`, district, band and fuel dimensions, an unconnected price cap table and 19 DAX measures ([`docs/dax_measures.md`](docs/dax_measures.md)).
 4. **Check**: `scripts/05_check_model.py` checks the TMDL against the CSVs, and DAX queries in Power BI gave the same 433,134 homes and 219,262 below band C as the pipeline.
 5. **Report**: three Power BI pages (Overview, Districts, Cost and age), built in Power BI on the web on a free licence. The steps are in [`docs/plan.md`](docs/plan.md), and every cleaning rule is in [`docs/data_notes.md`](docs/data_notes.md).
 

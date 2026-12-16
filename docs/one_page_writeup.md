@@ -4,7 +4,7 @@
 
 **Why it matters:** Heating firms, landlords and councils need to know where the least efficient homes are to target upgrades and funding. I have worked in the heating trade, so I wanted to see this for my own area.
 
-**Data:** Domestic Energy Performance Certificates (EPC) from the government register, cleaned with Python to the latest certificate for each property: 433,134 homes across 29 NG postcode districts. Cost estimates use Ofgem price cap unit rates (retrieved 13 December 2026). The report is in Power BI with a star schema and 18 DAX measures.
+**Data:** Domestic Energy Performance Certificates (EPC) from the government register, cleaned with Python to the latest certificate for each property: 433,134 homes across 29 NG postcode districts. Cost estimates use Ofgem price cap unit rates (retrieved 13 December 2026). The report is in Power BI with a star schema and 19 DAX measures.
 
 ## What I found
 

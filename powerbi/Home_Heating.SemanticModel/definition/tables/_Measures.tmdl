@@ -74,6 +74,10 @@ table _Measures
 		formatString: £#,0
 		displayFolder: Cost
 
+	/// Text version of the cost per home, so the card shows the full figure instead of a rounded 1K.
+	measure 'Est Cost per Home Label' = FORMAT([Est Cost per Home Oct-Dec 2026 Cap (GBP)], "£#,0")
+		displayFolder: Cost
+
 	/// The heating cost printed on the certificate, based on fuel prices when it was lodged, so it is not comparable to the cap-based estimate.
 	measure 'EPC Stated Heating Cost per Home (GBP)' = AVERAGE(fact_property[epc_heating_cost_gbp])
 		formatString: £#,0
