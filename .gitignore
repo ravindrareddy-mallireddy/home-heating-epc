@@ -6,3 +6,4 @@ __pycache__/
 *.pbix.bak
 powerbi/Home_Heating_data.xlsx
 .vercel
+tableau/PLAN.md

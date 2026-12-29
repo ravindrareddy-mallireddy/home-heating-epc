@@ -37,7 +37,7 @@
 
   <div class="grid2 map-grid">
     <figure class="panel">
-      <figcaption><span class="ptitle">Share of homes below band C, by district</span><span class="psub">Positions are the district centres</span></figcaption>
+      <figcaption><span class="ptitle">Share of homes below band C, by district</span><span class="psub">Circles sit near the district centres, moved apart where they would overlap</span></figcaption>
       <div id="map" class="chart map" role="group" aria-label="Map of NG postcode districts"></div>
       <div class="ramp"><span>24%</span><i></i><span>70%</span></div>
     </figure>
@@ -64,7 +64,7 @@
 
   <aside class="note">
     <h2>What the cost figure means</h2>
-    <p>A certificate reports <em>primary</em> energy, which counts the energy lost making and delivering a fuel. The price cap is a price per <em>delivered</em> kWh. My first version priced the primary figure directly and electric homes came out about three times too expensive. I fixed it by dividing by the official primary energy factors (gas 1.22 or 1.130, electricity 3.07 or 1.501). The certificates do not say which version of the method they used, so I worked it out from the data. Costs are modelled for standard occupancy at the October to December 2026 price cap, exclude standing charges, and cover homes with a gas or electric supply (95% of homes).</p>
+    <p>A certificate reports <em>primary</em> energy, which counts the energy lost making and delivering a fuel. The price cap is a price per <em>delivered</em> kWh. My first version priced the primary figure directly and electric homes came out about three times too expensive. I fixed it by dividing by the official primary energy factors (gas 1.22 or 1.130, electricity 3.07 or 1.501). The certificates do not say which version of the method they used, so I worked it out from the data. Costs are modelled for standard occupancy at the October to December 2026 price cap, exclude standing charges, and cover mains gas and electric homes (95% of homes), leaving out oil, LPG and solid fuel boilers and homes with no heating recorded.</p>
   </aside>
 
   <div class="shots">
@@ -78,7 +78,7 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only district totals appear on this page, no addresses or individual certificates. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right. <a href="https://github.com/ravindrareddy-mallireddy/home-heating-epc">Source code on GitHub</a>.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only district totals appear on this page, no addresses or individual certificates. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right and National Statistics data © Crown copyright and database right. <a href="https://github.com/ravindrareddy-mallireddy/home-heating-epc">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

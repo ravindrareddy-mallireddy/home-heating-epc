@@ -4,7 +4,8 @@ Only counts and averages per postcode district go into the file, never single ce
 For each district (and "NG" for the whole area): homes, homes below band C, below-C homes
 that could reach C, homes per band A to G, homes per heating type, homes and below-C homes
 per construction age band, average estimated cost per home at the Oct-Dec 2026 price cap
-(gas and electric homes with an energy figure), average CO2 per home, and the centroid.
+(gas and electric homes with an energy figure, excluding oil/LPG/solid
+fuel boilers and homes with no heating recorded), average CO2 per home, and the centroid.
 
 Usage: python3 scripts/08_make_site_data.py [--check]
 --check compares with the existing site/data.js and exits 1 if they differ.
@@ -15,6 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLEAN = ROOT / "data" / "clean"
 OUT = ROOT / "site" / "data.js"
 PERIOD = "Oct-Dec 2026"
+UNPRICED = ("Oil/LPG/solid fuel boiler", "None recorded")
 
 
 def main():
@@ -36,7 +38,7 @@ def main():
             a = age[r["construction_age_band"]]
             a[0] += 1
             a[1] += r["energy_band"] in "DEFG"
-        costs = [float(r["annual_kwh"]) * rate[r["fuel_class"]] / 100 for r in rows if r["fuel_class"] in rate and r["annual_kwh"]]
+        costs = [float(r["annual_kwh"]) * rate[r["fuel_class"]] / 100 for r in rows if r["fuel_class"] in rate and r["annual_kwh"] and r["heating_type"] not in UNPRICED]
         co2 = [float(r["co2_tonnes"]) for r in rows if r["co2_tonnes"]]
         e = {
             "n": len(rows),

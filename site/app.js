@@ -96,17 +96,32 @@
     const X = (lo) => ox + (lo - lo0) * k * sc, Y = (la) => H - oy - (la - la0) * sc;
     const maxN = Math.max(...districts.map((d) => E[d].n));
     const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "District map" }, host);
+    // circle size shrinks on narrow screens; overlapping circles are pushed apart
+    const k2 = Math.min(1, W / 560);
+    const P2 = districts.map((d) => ({ d, x: X(E[d].lon), y: Y(E[d].lat), r: (7 + 17 * Math.sqrt(E[d].n / maxN)) * k2 }));
+    for (let it = 0; it < 300; it++) {
+      for (let i = 0; i < P2.length; i++) for (let j = i + 1; j < P2.length; j++) {
+        const a = P2[i], b = P2[j];
+        let dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 0.01;
+        const gap = a.r + b.r + 1.5 - dist;
+        if (gap <= 0) continue;
+        dx *= gap / dist / 2; dy *= gap / dist / 2;
+        a.x -= dx; a.y -= dy; b.x += dx; b.y += dy;
+      }
+      P2.forEach((p) => { p.x = Math.min(W - p.r - 2, Math.max(p.r + 2, p.x)); p.y = Math.min(H - p.r - 2, Math.max(p.r + 2, p.y)); });
+    }
+    const at = Object.fromEntries(P2.map((p) => [p.d, p]));
     [...districts].sort((a, b) => E[b].n - E[a].n).forEach((d) => {
-      const e = E[d], r = 7 + 17 * Math.sqrt(e.n / maxN), sh = e.below / e.n;
-      const c = svg("circle", { cx: X(e.lon), cy: Y(e.lat), r, fill: ramp((sh - sLo) / (sHi - sLo || 1)), "fill-opacity": 0.92, tabindex: 0, role: "button", "aria-label": d + ", " + pct(sh) + " below band C", class: d === ES.d ? "sel" : "" }, s);
+      const e = E[d], { x, y, r } = at[d], sh = e.below / e.n;
+      const c = svg("circle", { cx: x, cy: y, r, fill: ramp((sh - sLo) / (sHi - sLo || 1)), "fill-opacity": 0.92, tabindex: 0, role: "button", "aria-label": d + ", " + pct(sh) + " below band C", class: d === ES.d ? "sel" : "" }, s);
       const go = () => { ES.d = d; sel.value = d; renderEpc(); };
       c.addEventListener("click", go);
       c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
       attachTip(c, (ev) => showTip(ev, d + " · " + e.las.split("; ").join(", "), [["Homes", fmt(e.n)], ["Below band C", pct(sh)], ["Est. yearly cost", e.cost ? "£" + fmt(e.cost) : "n/a"]]));
     });
-    // labels for the biggest districts only, to avoid clutter
-    [...districts].sort((a, b) => E[b].n - E[a].n).slice(0, 8).forEach((d) => {
-      const t = svg("text", { x: X(E[d].lon), y: Y(E[d].lat) + 4, "text-anchor": "middle", style: "font-size:10px;font-weight:600;fill:#fff;pointer-events:none" }, s);
+    // label every circle that is big enough to hold its name
+    P2.filter((p) => p.r >= 11).forEach(({ d, x, y }) => {
+      const t = svg("text", { x, y: y + 3.5, "text-anchor": "middle", style: "font-size:8.5px;font-weight:600;fill:#fff;pointer-events:none" }, s);
       const sh = (E[d].below / E[d].n - sLo) / (sHi - sLo || 1);
       t.style.fill = sh > 0.45 ? "#fff" : "#16202b"; t.textContent = d;
     });

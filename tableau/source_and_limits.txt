@@ -1,0 +1,4 @@
+Source: domestic Energy Performance Certificates, Get energy performance of buildings data service; latest certificate per home.
+Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right and National Statistics data © Crown copyright and database right (district positions via postcodes.io). Unit rates: Ofgem price cap.
+Limits: only homes with a certificate, and sold or let homes are over-represented. Energy is modelled, not metered. "Could reach C" means the certificate's potential rating if all recommendations are done, with no estimate of what the work costs.
+Yearly cost uses GB-average unit rates without standing charges, for mains gas and electric homes only. It is blank for oil, LPG and solid fuel boilers, other fuels and homes with no heating recorded. Map and bar colours run from 20% to 70% below C in five steps.
