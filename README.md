@@ -4,6 +4,8 @@
 
 **Live interactive version:** https://home-heating-ng-postcodes.vercel.app (pick a district on the map to filter every chart).
 
+**Tableau Public version:** https://public.tableau.com/views/HomeheatinginNGpostcodesupgradestobandC/NGhomeheating
+
 ![Overview page of the Power BI report](docs/screenshots/01_overview.jpg)
 
 ## What I found (433,134 homes with an EPC, 29 NG postcode districts)
